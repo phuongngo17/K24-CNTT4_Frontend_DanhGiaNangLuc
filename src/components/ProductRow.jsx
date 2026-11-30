@@ -26,7 +26,7 @@ export default function ProductRow({ product, onEdit, onDelete }) {
                 <span className="product-sku">{product.sku}</span>
             </td>
             <td data-label="Danh mục" className="col-category">
-                {categoryNames}
+                {categoryLabel}
             </td>
             <td data-label="Giá" className="col-price">
                 {formatPrice(product.price)}

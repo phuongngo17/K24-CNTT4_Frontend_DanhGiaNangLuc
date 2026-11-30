@@ -178,8 +178,8 @@ export default function ProductsPage() {
                         onChange={handleStatusChange}
                     >
                         <option value="">Tất cả</option>
-                        <option value="active">Đang bán</option>
-                        <option value="inactive">Ngừng bán</option>
+                        <option value="active">Đang kinh doanh</option>
+                        <option value="inactive">Ngừng kinh doanh</option>
                     </select>
                 </div>
             </div>

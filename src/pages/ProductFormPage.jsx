@@ -4,7 +4,7 @@ import api from '../api/axiosClient.js';
 import { useToast } from '../context/ToastContext.jsx';
 
 
-const SKU_REGEX = /^[A-Z]{3}-\d{4}$/;
+const SKU_REGEX = /^[A-Z]{4}-\d{3}$/;
 
 export default function ProductFormPage() {
     const { id } = useParams();
@@ -92,7 +92,7 @@ export default function ProductFormPage() {
         if (!trimmedSku) {
             newErrors.sku = 'Mã SKU không được để trống';
         } else if (!SKU_REGEX.test(trimmedSku)) {
-            newErrors.sku = 'SKU có dạng ABC-1234 (3 chữ hoa, gạch ngang, 4 số)';
+            newErrors.sku = 'SKU có dạng ABCD-123';
         }
 
         if (!form.category) {
@@ -101,7 +101,7 @@ export default function ProductFormPage() {
 
         const priceNum = Number(form.price);
         if (form.price === '' || form.price === null || isNaN(priceNum) || priceNum <= 0) {
-            newErrors.price = 'Giá phải là số lớn hơn 0';
+            newErrors.price = 'Giá phải lớn hơn 0';
         }
         const stockNum = Number(form.stock);
         if (
@@ -111,7 +111,7 @@ export default function ProductFormPage() {
             !Number.isInteger(stockNum) ||
             stockNum < 0
         ) {
-            newErrors.stock = 'Tồn kho phải là số nguyên không âm';
+            newErrors.stock = 'Tồn kho là số nguyên không âm';
         }
 
         setErrors(newErrors);
@@ -222,7 +222,7 @@ export default function ProductFormPage() {
                             value={form.sku}
                             onChange={handleChange}
                             className={`form-control ${errors.sku ? 'is-invalid' : ''}`}
-                            placeholder="VD: ABC-1234"
+                            placeholder="VD: ABCD-123"
                         />
                         {errors.sku && (
                             <div data-testid="field-error-sku" className="field-error">
@@ -307,8 +307,8 @@ export default function ProductFormPage() {
                             onChange={handleChange}
                             className="form-control"
                         >
-                            <option value="active">Đang bán</option>
-                            <option value="inactive">Ngừng bán</option>
+                            <option value="active">Đang kinh doanh</option>
+                            <option value="inactive">Ngừng kinh doanh</option>
                         </select>
                     </div>
                     <div className="form-actions">

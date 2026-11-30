@@ -6,7 +6,7 @@ export default function Header() {
         <header className="app-header">
             <div className="header-container">
                 <Link to="/products" className="header-logo">
-                    Techzone Admin
+                    TechZone Admin
                 </Link>
             </div>
         </header>

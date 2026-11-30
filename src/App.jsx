@@ -3,7 +3,7 @@ import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import ProductsPage from './pages/ProductsPage.jsx';
-import ProductFormPage from './pages/ProductFromPage.jsx';
+import ProductFormPage from './pages/ProductFormPage.jsx';
 import { ToastProvider } from './context/ToastContext.jsx';
 
 export default function App() {
